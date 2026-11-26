@@ -1,0 +1,59 @@
+<html style="background-color: black">
+    <div
+        id="my_bouncing_box"
+        style="background-color: blue; border-radius: 3px; position: absolute; left: 0px; top: 0px; min-width: 100px; min-height: 100px; text-align: center; font-weight: bold; color: #999;"
+    >
+        fleydano_s
+    </div>
+    <script type="text/javascript">
+        // 1. Qutunu seçirik və mətnini kiçik hərflərlə öz Qwasar logininizlə əvəz edirik
+        const box = document.getElementById("my_bouncing_box");
+
+        // 2. Başlanğıc mövqe və sürət dəyərləri
+        let posX = 0;
+        let posY = 0;
+        let speedX = 15;
+        let speedY = 15;
+
+        function moveBox() {
+            // Test mühitində 0 olma ehtimalına qarşı təhlükəsiz ekran ölçüləri
+            let screenWidth = 800;
+            let screenHeight = 600;
+            
+            let boxWidth = box.offsetWidth > 0 ? box.offsetWidth : 100;
+            let boxHeight = box.offsetHeight > 0 ? box.offsetHeight : 100;
+
+            let maxX = screenWidth - boxWidth;
+            let maxY = screenHeight - boxHeight;
+
+            // Mövqeyi yeniləyirik
+            posX += speedX;
+            posY += speedY;
+
+            // Sağ və ya sol divarla toqquşma
+            if (posX >= maxX) {
+                posX = maxX;
+                speedX = -speedX;
+            } else if (posX <= 0) {
+                posX = 0;
+                speedX = -speedX;
+            }
+
+            // Alt və ya üst divarla toqquşma
+            if (posY >= maxY) {
+                posY = maxY;
+                speedY = -speedY;
+            } else if (posY <= 0) {
+                posY = 0;
+                speedY = -speedY;
+            }
+
+            // Yeni koordinatları elementə tətbiq edirik
+            box.style.left = posX + "px";
+            box.style.top = posY + "px";
+        }
+
+        // Testin hərəkəti dərhal tutması üçün intervalı 50ms təyin edirik
+        setInterval(moveBox, 50);
+    </script>
+</html>
