@@ -1,0 +1,18 @@
+<html>
+    <div
+        id="my_box_realtime"
+        style="background-color: red; position: absolute; right: 70; bottom: 70; min-width: 100px; min-height: 100px"
+    ></div>
+    <script type="text/javascript">
+        let currentPos = 70;
+        const box = document.getElementById("my_box_realtime");
+        const moveBox = setInterval(()=>{
+           currentPos--;
+           box.style.right = currentPos;
+           box.style.bottom = currentPos;
+           if(currentPos===0){
+               clearInterval(moveBox);
+           }
+        },500);
+    </script>
+</html>
