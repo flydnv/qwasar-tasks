@@ -1,0 +1,34 @@
+body {
+    background-color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.box {
+    height: 150px;
+    border-radius: 18px;
+    color: #212529;
+}
+
+.header-box {
+    background-color: #ff9924;
+    border: 3px solid #e67e00;
+}
+
+.main-box {
+    background-color: #40c4f3;
+    border: 3px solid #1ca3d4;
+}
+
+.empty-box {
+    background-color: transparent;
+}
+
+.sidebar-box {
+    background-color: #e86f68;
+    border: 3px solid #cc4b44;
+}
+
+.footer-box {
+    background-color: #77c677;
+    border: 3px solid #52a352;
+}
